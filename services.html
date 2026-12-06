@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citizen services · Information Centre of the Union</title>
+<meta name="description" content="Passports, registration, housing, pensions, family allowances, education, business permits, travel documents and health care in the Union.">
+<link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="utility">
+  <div class="wrap utility__inner">
+    <p class="utility__note">Official information portal · Union of Soviet Sovereign Republics</p>
+    <p class="utility__meta">
+      <span class="utility__dot" aria-hidden="true"></span>
+      Moscow <time id="moscow-time">--:--</time>
+      <span class="utility__sep" aria-hidden="true">|</span>
+      <a href="about.html">Editorial note</a>
+    </p>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap masthead__top">
+    <a class="brand" href="index.html">
+      <img class="brand__emblem" src="assets/emblem.svg" alt="" width="52" height="52">
+      <span class="brand__words">
+        <span class="brand__ru">Союз Советских Суверенных Республик</span>
+        <span class="brand__en">Information Centre of the Union</span>
+      </span>
+    </a>
+    <div class="masthead__tools">
+      <button class="toolbtn" type="button" data-search-open aria-label="Search this portal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+        <span>Search</span>
+      </button>
+      <button class="toolbtn navtoggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </div>
+  <nav class="nav wrap" id="site-nav" aria-label="Primary">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="union.html">The Union</a></li>
+      <li><a href="government.html">Government</a></li>
+      <li><a href="republics.html">Republics</a></li>
+      <li><a href="economy.html">Economy</a></li>
+      <li><a href="services.html" class="is-active" aria-current="page">Citizen services</a></li>
+      <li><a href="news.html">Chronicle</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="pagehead">
+    <div class="wrap pagehead__inner">
+      <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Citizen services</p>
+      <h1>Citizen services</h1>
+      <p>What the Union and the republics provide, which office handles it, and what to bring. Applications are made in person at the district soviet unless the entry says otherwise.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+
+      <div class="chips" role="group" aria-label="Filter services by category">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All services</button>
+        <button class="chip" type="button" data-filter="identity" aria-pressed="false">Identity</button>
+        <button class="chip" type="button" data-filter="housing" aria-pressed="false">Housing</button>
+        <button class="chip" type="button" data-filter="work" aria-pressed="false">Work</button>
+        <button class="chip" type="button" data-filter="family" aria-pressed="false">Family</button>
+        <button class="chip" type="button" data-filter="education" aria-pressed="false">Education</button>
+        <button class="chip" type="button" data-filter="business" aria-pressed="false">Business</button>
+        <button class="chip" type="button" data-filter="travel" aria-pressed="false">Travel</button>
+        <button class="chip" type="button" data-filter="health" aria-pressed="false">Health</button>
+      </div>
+
+      <p class="filternote" data-filter-note>Showing all 19 services.</p>
+
+      <div class="grid grid--3" id="service-list">
+
+        <article class="service" data-cat="identity" id="identity">
+          <h3>Internal passport</h3>
+          <p>Issued at fourteen and replaced at twenty-five and at forty-five. The passport records your republic and Union citizenship and your registered address.</p>
+          <dl>
+            <dt>Office</dt><dd>District passport desk</dd>
+            <dt>Bring</dt><dd>Birth certificate, two photographs, previous passport</dd>
+            <dt>Fee</dt><dd>₽300 · 10 working days</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="identity">
+          <h3>Union travel passport</h3>
+          <p>The document used for travel outside the Union. Valid for ten years; issued to citizens over sixteen.</p>
+          <dl>
+            <dt>Office</dt><dd>Republic passport office</dd>
+            <dt>Bring</dt><dd>Internal passport, photographs, military record if applicable</dd>
+            <dt>Fee</dt><dd>₽1,200 · 20 working days</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="identity">
+          <h3>Address registration (propiska)</h3>
+          <p>Registration of residence, required for housing, schooling and most benefits. Registration can be filed at any housing office in the Union; the register is now common to all fifteen republics.</p>
+          <dl>
+            <dt>Office</dt><dd>Housing office or district soviet</dd>
+            <dt>Bring</dt><dd>Passport, lease or title, consent of the resident household</dd>
+            <dt>Fee</dt><dd>None</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="housing" id="housing">
+          <h3>Housing queue registration</h3>
+          <p>Households below the local space norm may register for municipal housing. Waiting times are published each quarter by republic.</p>
+          <dl>
+            <dt>Office</dt><dd>District housing commission</dd>
+            <dt>Bring</dt><dd>Passport, registration, household income statement</dd>
+            <dt>Fee</dt><dd>None</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="housing">
+          <h3>Privatisation of a flat</h3>
+          <p>Conversion of a municipal tenancy into ownership, free of charge once per household, with the consent of all registered residents.</p>
+          <dl>
+            <dt>Office</dt><dd>Housing office</dd>
+            <dt>Bring</dt><dd>Tenancy agreement, passports of all residents, extract from the register</dd>
+            <dt>Fee</dt><dd>₽150 administration</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="housing">
+          <h3>Utility tariff appeal</h3>
+          <p>Challenge a heating, water or electricity charge. Appeals must be filed within thirty days of the bill and are decided by the republic tariff commission.</p>
+          <dl>
+            <dt>Office</dt><dd>Republic tariff commission</dd>
+            <dt>Bring</dt><dd>Bills in dispute, meter readings, passport</dd>
+            <dt>Fee</dt><dd>None</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="work" id="work">
+          <h3>Labour book and pension record</h3>
+          <p>The labour book records employment and contributions. Lost books are reconstructed from the enterprise archive and the Union pension register.</p>
+          <dl>
+            <dt>Office</dt><dd>District labour office</dd>
+            <dt>Bring</dt><dd>Passport, employer statements, any surviving records</dd>
+            <dt>Fee</dt><dd>₽120</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="work">
+          <h3>Old-age pension</h3>
+          <p>Payable from sixty for men and fifty-five for women, with reductions for hazardous work. Applications should be filed three months before the qualifying date.</p>
+          <dl>
+            <dt>Office</dt><dd>Pension department, district soviet</dd>
+            <dt>Bring</dt><dd>Passport, labour book, wage statements for the last five years</dd>
+            <dt>Fee</dt><dd>None</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="work">
+          <h3>Employment exchange registration</h3>
+          <p>Registration for job placement and unemployment assistance, paid for up to twelve months at sixty per cent of the last wage.</p>
+          <dl>
+            <dt>Office</dt><dd>Republic employment exchange</dd>
+            <dt>Bring</dt><dd>Passport, labour book, last employer's certificate</dd>
+            <dt>Fee</dt><dd>None</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="family" id="family">
+          <h3>Child allowance</h3>
+          <p>Monthly allowance for each child under eighteen, paid to the household and increased for families with three or more children.</p>
+          <dl>
+            <dt>Office</dt><dd>Social protection department</dd>
+            <dt>Bring</dt><dd>Passports of parents, birth certificates, income statement</dd>
+            <dt>Fee</dt><dd>None</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="family">
+          <h3>Marriage registration</h3>
+          <p>Civil marriage is registered at the district registry office after a thirty-day notice period, which may be shortened for good cause.</p>
+          <dl>
+            <dt>Office</dt><dd>Registry office (ZAGS)</dd>
+            <dt>Bring</dt><dd>Passports, notice application, receipt of fee</dd>
+            <dt>Fee</dt><dd>₽200</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="education" id="education">
+          <h3>University admission</h3>
+          <p>Admission to Union universities is by examination and school record. Applicants may apply to five institutions in any republic at no charge.</p>
+          <dl>
+            <dt>Office</dt><dd>Republic education ministry; online filing</dd>
+            <dt>Bring</dt><dd>School certificate, passport, examination results</dd>
+            <dt>Fee</dt><dd>None for the first five applications</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="education">
+          <h3>Student maintenance grant</h3>
+          <p>Monthly grant for students in full-time higher education, with a supplement for those living away from home.</p>
+          <dl>
+            <dt>Office</dt><dd>Faculty office</dd>
+            <dt>Bring</dt><dd>Student card, registration, household income statement</dd>
+            <dt>Fee</dt><dd>None</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="business" id="business">
+          <h3>Cooperative registration</h3>
+          <p>Registration of a cooperative, worker-owned enterprise or small company. Filing is possible at any republic chamber of registration and is valid Union-wide.</p>
+          <dl>
+            <dt>Office</dt><dd>Chamber of registration</dd>
+            <dt>Bring</dt><dd>Charter, founding minutes, identities of founders, premises lease</dd>
+            <dt>Fee</dt><dd>₽900 · 5 working days</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="business">
+          <h3>Trade licence</h3>
+          <p>Licence for retail, catering or small-scale manufacturing, issued by the republic and recognised throughout the Union.</p>
+          <dl>
+            <dt>Office</dt><dd>Republic trade inspectorate</dd>
+            <dt>Bring</dt><dd>Registration extract, premises certificate, sanitary inspection report</dd>
+            <dt>Fee</dt><dd>₽450 annually</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="travel" id="travel">
+          <h3>Exit and re-entry</h3>
+          <p>Exit visas were abolished by the travel reform of 1994. A citizen leaving the Union needs only a valid travel passport; re-entry is unconditional.</p>
+          <dl>
+            <dt>Office</dt><dd>None — no permit required</dd>
+            <dt>Bring</dt><dd>Travel passport</dd>
+            <dt>Fee</dt><dd>None</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="travel">
+          <h3>Invitation for a foreign visitor</h3>
+          <p>A resident may sponsor a visa invitation for a foreign national, filed with the republic migration service and forwarded to the Union consulate abroad.</p>
+          <dl>
+            <dt>Office</dt><dd>Republic migration service</dd>
+            <dt>Bring</dt><dd>Passport, visitor's details, proof of accommodation, sponsor's guarantee</dd>
+            <dt>Fee</dt><dd>₽250</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="health" id="health">
+          <h3>Polyclinic registration</h3>
+          <p>Attachment to a district polyclinic, giving access to general practice, specialist referral and prescriptions at Union-set prices.</p>
+          <dl>
+            <dt>Office</dt><dd>District polyclinic</dd>
+            <dt>Bring</dt><dd>Passport, registration, insurance certificate</dd>
+            <dt>Fee</dt><dd>None</dd>
+          </dl>
+        </article>
+
+        <article class="service" data-cat="health">
+          <h3>Sanatorium voucher</h3>
+          <p>Subsidised treatment stays for pensioners, veterans and workers in hazardous trades, allocated by the republic health ministry.</p>
+          <dl>
+            <dt>Office</dt><dd>Republic health ministry, or enterprise council</dd>
+            <dt>Bring</dt><dd>Passport, medical referral, employment or pension record</dd>
+            <dt>Fee</dt><dd>From ₽0 to ₽600, means-tested</dd>
+          </dl>
+        </article>
+
+      </div>
+
+      <div class="empty" data-empty hidden>No services in this category yet. Try another category, or search the portal with the button above.</div>
+
+      <div class="note" style="margin-top: 2rem;">
+        <p><strong>Opening hours.</strong> District soviets receive citizens Monday to Friday, 09:00–18:00, and on the first Saturday of each month, 10:00–14:00. Offices are closed on Union holidays. A full list of holidays is published by the Ministry of Labour and Social Affairs.</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <img src="assets/emblem.svg" alt="" width="44" height="44">
+      <p class="footer__title">Information Centre of the Union</p>
+      <p class="footer__text">Public information of the Union of Soviet Sovereign Republics. Published in Moscow.</p>
+    </div>
+    <nav class="footer__col" aria-label="Explore">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="union.html">The Union</a></li>
+        <li><a href="government.html">Government</a></li>
+        <li><a href="republics.html">Republics</a></li>
+        <li><a href="economy.html">Economy</a></li>
+      </ul>
+    </nav>
+    <nav class="footer__col" aria-label="For citizens">
+      <h2>For citizens</h2>
+      <ul>
+        <li><a href="services.html">Citizen services</a></li>
+        <li><a href="services.html#identity">Passports</a></li>
+        <li><a href="services.html#housing">Housing</a></li>
+        <li><a href="news.html">Chronicle</a></li>
+      </ul>
+    </nav>
+    <nav class="footer__col" aria-label="Portal">
+      <h2>Portal</h2>
+      <ul>
+        <li><a href="about.html">About this portal</a></li>
+        <li><a href="about.html#notice">Editorial note</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+        <li><a href="#" data-search-open>Search</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer__legal">
+    <p>© 2026 Information Centre of the Union. Material is published for an alternate-history setting.</p>
+    <p class="footer__disclosure">This is a mock government: an alternate-history worldbuilding and roleplay project run by a Discord community. It is not a real government, political party or organisation, and has no connection to any state.</p>
+  </div>
+</footer>
+
+<div class="searchpanel" hidden>
+  <div class="searchpanel__box" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="searchpanel__head">
+      <h2 id="search-title">Search the portal</h2>
+      <button class="searchpanel__close" type="button" data-search-close>Close</button>
+    </div>
+    <label class="visually-hidden" for="site-search">Search terms</label>
+    <input id="site-search" type="search" placeholder="Passport, republics, treaty…" autocomplete="off">
+    <ul class="searchresults"></ul>
+    <p class="searchpanel__hint">Press <kbd>/</kbd> to open search · <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
