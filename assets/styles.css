@@ -445,6 +445,40 @@ small { font-size: 0.86rem; }
   font-weight: 600;
 }
 
+/* ---------- parties ---------- */
+
+.parties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 1.6rem 0;
+}
+.party {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
+  padding: 1.15rem 1.25rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.party--ruling {
+  border-top-color: var(--gold);
+  background: var(--gold-pale);
+  box-shadow: var(--shadow-sm);
+}
+.party__role {
+  margin: 0;
+  font-family: var(--f-ui);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.party--ruling .party__role { color: #6a541c; font-weight: 600; }
+.party h3 { margin: 0; font-size: 1.1rem; line-height: 1.25; }
+.party p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); }
+
 /* ---------- facts band ---------- */
 
 .facts {

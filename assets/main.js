@@ -59,6 +59,7 @@
     { t: "Council of Ministers", u: "government.html#ministers", d: "The government of the Union and its ministries.", k: "government ministers premier council cabinet ministries" },
     { t: "Constitutional Court", u: "government.html#court", d: "Judicial review and the protection of the Union Treaty.", k: "court justice law constitution review" },
     { t: "Citizenship and rights", u: "government.html#citizenship", d: "Union and republic citizenship, movement and language rights.", k: "citizenship passport rights language movement" },
+    { t: "Political parties", u: "government.html#parties", d: "The ruling market socialists, the three opposition parties, and how to found a party.", k: "parties party system market socialists eco marxist council communist leninist ruling opposition application founding join" },
     { t: "The fifteen republics", u: "republics.html", d: "Capitals, populations and the status of each constituent republic.", k: "republics russia ukraine belarus kazakhstan georgia armenia azerbaijan baltic moldova central asia" },
     { t: "Economy of the Union", u: "economy.html", d: "The socialist market model, key sectors and current indicators.", k: "economy gdp ruble industry agriculture trade reform market" },
     { t: "Citizen services", u: "services.html", d: "Passports, housing, work, family, education, business, travel and health.", k: "services passport housing pension benefits permits documents apply" },
