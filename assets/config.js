@@ -3,9 +3,7 @@
 
 window.PORTAL = {
   // Discord invitation for the community that runs the simulation.
-  // Leave empty ("") and every join button will read "Invitation pending"
-  // instead of pointing at a dead link.
-  discordInvite: "",
+  discordInvite: "https://discord.gg/SpPFtWF3gd",
 
   // Offset from UTC used by the clock in the top bar.
   moscowOffsetHours: 3

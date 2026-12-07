@@ -42,19 +42,10 @@
   var joinLinks = document.querySelectorAll("[data-discord]");
 
   Array.prototype.forEach.call(joinLinks, function (link) {
-    if (invite) {
-      link.href = invite;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    } else {
-      link.href = "#";
-      link.setAttribute("aria-disabled", "true");
-      link.classList.add("is-pending");
-      link.textContent = "Invitation pending";
-      link.addEventListener("click", function (event) {
-        event.preventDefault();
-      });
-    }
+    if (!invite) return;
+    link.href = invite;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
   });
 
   /* ---------------- site search ---------------- */
