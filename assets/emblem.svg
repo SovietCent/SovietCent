@@ -1,10 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Emblem of the Union: a gold star within a ring">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Emblem of the Union: an open cog wheel crossed by a hammer and a sickle">
   <circle cx="60" cy="60" r="58" fill="#9c1c1c"/>
   <circle cx="60" cy="60" r="57" fill="none" stroke="#6d1010" stroke-width="2"/>
   <circle cx="60" cy="60" r="51" fill="none" stroke="#bf9d47" stroke-width="1.6"/>
   <circle cx="60" cy="60" r="46" fill="none" stroke="#bf9d47" stroke-width="0.7" opacity="0.7"/>
-  <path d="M60 30 L66.17 47.51 L84.73 47.97 L69.99 59.24 L75.28 77.03 L60 66.5 L44.72 77.03 L50.01 59.24 L35.27 47.97 L53.83 47.51 Z"
-        fill="#e8d9ae" stroke="#bf9d47" stroke-width="1.2" stroke-linejoin="round"/>
-  <text x="60" y="95" text-anchor="middle" font-family="Oswald, Arial Narrow, sans-serif"
-        font-size="10" letter-spacing="2.6" fill="#e8d9ae">СССР</text>
+
+  <g transform="translate(60 56) scale(0.92)" fill="#e8d9ae" stroke="#bf9d47" stroke-width="1" stroke-linejoin="round">
+    <!-- Open cog: an arc from the lower right round the bottom and left to the upper right -->
+    <path d="M 7.85 21.14 A 22 22 0 1 1 4.99 -10.02"
+          fill="none" stroke="#e8d9ae" stroke-width="8"/>
+    <g transform="translate(-9 7)">
+      <rect x="-3.5" y="-33" width="7" height="9" rx="1" transform="rotate(130)"/>
+      <rect x="-3.5" y="-33" width="7" height="9" rx="1" transform="rotate(154)"/>
+      <rect x="-3.5" y="-33" width="7" height="9" rx="1" transform="rotate(178)"/>
+      <rect x="-3.5" y="-33" width="7" height="9" rx="1" transform="rotate(202)"/>
+      <rect x="-3.5" y="-33" width="7" height="9" rx="1" transform="rotate(226)"/>
+      <rect x="-3.5" y="-33" width="7" height="9" rx="1" transform="rotate(250)"/>
+      <rect x="-3.5" y="-33" width="7" height="9" rx="1" transform="rotate(274)"/>
+      <rect x="-3.5" y="-33" width="7" height="9" rx="1" transform="rotate(298)"/>
+      <rect x="-3.5" y="-33" width="7" height="9" rx="1" transform="rotate(322)"/>
+    </g>
+
+    <!-- Sickle: a long crescent from the upper left over the right down to the lower right -->
+    <path d="M -18 -36
+             C 2 -39 22 -30 30 -12
+             C 38 8 34 30 21 39
+             C 28 27 31 10 24 -4
+             C 18 -18 2 -30 -18 -36 Z"/>
+
+    <!-- Hammer: handle from the lower right, head at the upper left -->
+    <g transform="translate(7 4.5) rotate(48.4)">
+      <rect x="-4.25" y="-29" width="8.5" height="58" rx="2"/>
+    </g>
+    <g transform="translate(-13 -17.5) rotate(26)">
+      <rect x="-18" y="-6.5" width="36" height="13" rx="1.4"/>
+    </g>
+  </g>
 </svg>
