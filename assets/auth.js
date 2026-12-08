@@ -313,6 +313,27 @@ function fallbackProfile(user) {
   };
 }
 
+/* The stored record is refreshed from the Discord account on every sign-in.
+   If that call is unavailable, the live session data still wins below. */
+async function refreshProfile(supabase) {
+  try {
+    await supabase.rpc("refresh_own_profile");
+  } catch (error) {
+    /* Rendering falls back to the Discord metadata already held in the session. */
+  }
+}
+
+function mergeLiveIdentity(profile, user) {
+  const live = fallbackProfile(user);
+  return {
+    ...profile,
+    username: str(live.username, profile.username),
+    display_name: str(live.display_name, profile.display_name),
+    avatar_url: str(live.avatar_url, profile.avatar_url),
+    discord_id: str(profile.discord_id, live.discord_id)
+  };
+}
+
 async function loadProfile(supabase, user) {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const { data, error } = await supabase
@@ -439,7 +460,8 @@ async function renderAccount(supabase, user) {
   }
 
   passportHost.replaceChildren(status("Presenting the citizen record…"));
-  const profile = await loadProfile(supabase, user);
+  await refreshProfile(supabase);
+  const profile = mergeLiveIdentity(await loadProfile(supabase, user), user);
   passportHost.replaceChildren(passport(profile));
   passportHost.append(roleplayEditor(supabase, profile));
 
