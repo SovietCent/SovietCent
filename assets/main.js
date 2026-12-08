@@ -1,4 +1,4 @@
-/* Information Centre of the Union — site behaviour
+/* Information Centre of the Union: site behaviour
    Plain ES5-friendly JavaScript. No dependencies, no build step. */
 
 (function () {
@@ -53,7 +53,7 @@
   var INDEX = [
     { t: "Overview of the Union", u: "union.html", d: "Territory, population, languages and the constitutional basis of the Union.", k: "ussr soviet union overview country facts population republics map" },
     { t: "History and the New Union Treaty", u: "union.html#history", d: "From 1917 to the 1991 treaty and the reforms that followed.", k: "history 1917 revolution 1991 treaty perestroika timeline" },
-    { t: "Symbols of the Union", u: "union.html#symbols", d: "The flag, the emblem and the anthem.", k: "flag emblem anthem symbols red banner" },
+    { t: "Symbols of the Union", u: "union.html#symbols", d: "The flag, the emblem and the anthem.", k: "flag emblem anthem symbols red banner cog hammer sickle" },
     { t: "President of the Union", u: "government.html#president", d: "Head of state, elections, powers and term limits.", k: "president head of state election term" },
     { t: "Supreme Soviet", u: "government.html#supreme-soviet", d: "The bicameral legislature: Soviet of the Union and Soviet of Republics.", k: "parliament legislature supreme soviet deputies law" },
     { t: "Council of Ministers", u: "government.html#ministers", d: "The government of the Union and its ministries.", k: "government ministers premier council cabinet ministries" },

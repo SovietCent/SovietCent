@@ -1,4 +1,4 @@
-/* Information Centre of the Union — Discord accounts
+/* Information Centre of the Union: Discord accounts
    ---------------------------------------------------
    Loaded as a module on every page. Sign-in runs through Supabase
    (OAuth 2.0 with PKCE), so the Discord client secret never reaches
@@ -69,7 +69,7 @@ function monogram(text, className) {
 
 function formatDate(value) {
   const date = value ? new Date(value) : null;
-  if (!date || Number.isNaN(date.getTime())) return "—";
+  if (!date || Number.isNaN(date.getTime())) return "Not recorded";
   return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
 
@@ -227,13 +227,13 @@ function passport(profile) {
   } else {
     photo.append(monogram(displayName, "passport__monogram"));
   }
-  photo.append(make("p", "passport__id", "No. " + (discordId ? discordId.slice(-6) : "—")));
+  photo.append(make("p", "passport__id", "No. " + (discordId ? discordId.slice(-6) : "pending")));
 
   const fields = make("dl", "passport__fields");
   fields.append(
     field("Name", displayName),
     field("Username", "@" + username),
-    field("Discord user ID", discordId || "—", true),
+    field("Discord user ID", discordId || "Not recorded", true),
     field("Registered", formatDate(profile.created_at))
   );
   body.append(photo, fields);
