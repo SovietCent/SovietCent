@@ -230,13 +230,23 @@ function passport(profile) {
   photo.append(make("p", "passport__id", "No. " + (discordId ? discordId.slice(-6) : "pending")));
 
   const fields = make("dl", "passport__fields");
+  const ageRow = field("Roleplay age", profile.rp_age === null || profile.rp_age === undefined ? "Not recorded" : String(profile.rp_age));
+  ageRow.querySelector("dd").setAttribute("data-rp-age", "");
   fields.append(
     field("Name", displayName),
     field("Username", "@" + username),
     field("Discord user ID", discordId || "Not recorded", true),
-    field("Registered", formatDate(profile.created_at))
+    field("Registered", formatDate(profile.created_at)),
+    ageRow
   );
   body.append(photo, fields);
+
+  const bio = make("div", "passport__bio");
+  bio.append(make("p", "passport__bio-label", "Citizen biography"));
+  const bioText = make("p", "passport__bio-text", str(profile.bio, "No biography filed."));
+  bioText.setAttribute("data-rp-bio", "");
+  bio.append(bioText);
+  card.append(body, bio);
 
   const mrz = [
     "USSR",
@@ -307,13 +317,117 @@ async function loadProfile(supabase, user) {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const { data, error } = await supabase
       .from("profiles")
-      .select("id, discord_id, username, display_name, avatar_url, created_at")
+      .select("id, discord_id, username, display_name, avatar_url, created_at, bio, rp_age")
       .eq("id", user.id)
       .maybeSingle();
     if (!error && data) return data;
     if (attempt < 2) await wait(700);
   }
   return fallbackProfile(user);
+}
+
+function roleplayEditor(supabase, profile) {
+  const panel = make("section", "passport-edit");
+  const heading = make("h2", "", "Roleplay details");
+  heading.id = "roleplay-heading";
+  panel.setAttribute("aria-labelledby", "roleplay-heading");
+  panel.append(
+    heading,
+    make("p", "passport-edit__intro", "Your roleplay age and biography are printed on the passport above. They are stored with your account, so they stay when you come back. Only you can change them.")
+  );
+
+  const form = make("form", "passport-edit__form");
+  form.noValidate = true;
+
+  const ageField = make("div", "passport-edit__field passport-edit__field--age");
+  const ageLabel = make("label", "", "Roleplay age");
+  ageLabel.htmlFor = "rp-age";
+  const ageInput = document.createElement("input");
+  ageInput.id = "rp-age";
+  ageInput.name = "rp_age";
+  ageInput.type = "number";
+  ageInput.min = "16";
+  ageInput.max = "120";
+  ageInput.step = "1";
+  ageInput.inputMode = "numeric";
+  ageInput.placeholder = "16 to 120";
+  ageInput.value = profile.rp_age === null || profile.rp_age === undefined ? "" : String(profile.rp_age);
+  ageField.append(ageLabel, ageInput, make("p", "passport-edit__hint", "Optional. A whole number from 16 to 120."));
+
+  const bioField = make("div", "passport-edit__field passport-edit__field--bio");
+  const bioLabel = make("label", "", "Short biography");
+  bioLabel.htmlFor = "rp-bio";
+  const bioInput = document.createElement("textarea");
+  bioInput.id = "rp-bio";
+  bioInput.name = "bio";
+  bioInput.rows = 4;
+  bioInput.maxLength = 280;
+  bioInput.placeholder = "A line or two about your role in the Union.";
+  bioInput.value = str(profile.bio);
+  const count = make("span", "", String(bioInput.value.length));
+  const countLine = make("p", "passport-edit__count");
+  countLine.append(count, document.createTextNode(" / 280 characters"));
+  bioField.append(bioLabel, bioInput, countLine);
+
+  const actions = make("div", "passport-edit__actions");
+  const save = make("button", "btn btn--red", "Save details");
+  save.type = "submit";
+  const statusMsg = make("p", "passport-edit__status");
+  statusMsg.setAttribute("role", "status");
+  statusMsg.setAttribute("aria-live", "polite");
+  actions.append(save, statusMsg);
+
+  form.append(ageField, bioField, actions);
+  panel.append(form);
+
+  function say(text, tone) {
+    statusMsg.textContent = text;
+    statusMsg.className = "passport-edit__status" + (tone ? " is-" + tone : "");
+  }
+
+  function paintCount() {
+    count.textContent = String(bioInput.value.length);
+  }
+
+  bioInput.addEventListener("input", paintCount);
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    const rawAge = ageInput.value.trim();
+    const age = rawAge === "" ? null : Number(rawAge);
+    if (age !== null && (!Number.isInteger(age) || age < 16 || age > 120)) {
+      say("Enter a whole age between 16 and 120.", "error");
+      ageInput.focus();
+      return;
+    }
+
+    save.disabled = true;
+    say("Saving…", "");
+    try {
+      const { data, error } = await supabase
+        .from("profiles")
+        .update({ bio: bioInput.value.trim() || null, rp_age: age })
+        .eq("id", profile.id)
+        .select("bio, rp_age")
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error("No record was updated.");
+
+      const ageCell = document.querySelector("[data-rp-age]");
+      if (ageCell) ageCell.textContent = data.rp_age === null || data.rp_age === undefined ? "Not recorded" : String(data.rp_age);
+      const bioCell = document.querySelector("[data-rp-bio]");
+      if (bioCell) bioCell.textContent = str(data.bio, "No biography filed.");
+      bioInput.value = data.bio || "";
+      paintCount();
+      say("Details saved.", "ok");
+    } catch (error) {
+      say("The details could not be saved. Please try again.", "error");
+    } finally {
+      save.disabled = false;
+    }
+  });
+
+  return panel;
 }
 
 async function renderAccount(supabase, user) {
@@ -327,6 +441,7 @@ async function renderAccount(supabase, user) {
   passportHost.replaceChildren(status("Presenting the citizen record…"));
   const profile = await loadProfile(supabase, user);
   passportHost.replaceChildren(passport(profile));
+  passportHost.append(roleplayEditor(supabase, profile));
 
   const signOut = passportHost.querySelector("[data-signout]");
   if (signOut) {
